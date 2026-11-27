@@ -1,0 +1,37 @@
+body{margin:0;background:#fdfcf8}
+a{color:#4a40d8}a:hover{color:#2c2399}
+.dust{position:absolute;pointer-events:none;line-height:1;animation:dust .9s ease-out forwards}
+@keyframes dust{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),30px) scale(.3) rotate(90deg)}}
+.swim{animation:swim 4.5s ease-in-out infinite}
+@keyframes swim{50%{transform:translateY(-12px) rotate(-2deg)}}
+.sea{animation:sea 7s linear infinite}
+@keyframes sea{to{transform:translateX(-50%)}}
+.paused .swim,.paused .sea{animation-play-state:paused}
+.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-18px) rotate(4deg)}}
+.walk,.pw,.pv{animation-duration:20s;animation-iteration-count:infinite;animation-timing-function:linear}
+.walk{animation-name:walk}@keyframes walk{0%{transform:translateX(-320px)}35%{transform:translateX(560px)}65%{transform:translateX(560px)}100%{transform:translateX(1700px)}}
+.pw{animation-name:pw}@keyframes pw{0%,38%{opacity:1}40%,62%{opacity:0}64%,100%{opacity:1}}
+.pv{animation-name:pv}@keyframes pv{0%,38%{opacity:0}40%,62%{opacity:1}64%,100%{opacity:0}}
+.asm{animation:asm .8s ease-out both}@keyframes asm{0%{opacity:0;letter-spacing:.6em;transform:scale(.6)}60%{opacity:1}100%{opacity:1;letter-spacing:0;transform:scale(1)}}
+.dis{animation:dis .65s ease-in forwards}@keyframes dis{to{opacity:0;letter-spacing:.7em;transform:scale(1.25) translateY(-6px)}}
+.g{margin:0;font:500 8px/8px 'IBM Plex Mono',monospace;white-space:pre;color:#4a40d8}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.goR{animation:goR 22s linear infinite}@keyframes goR{from{transform:translateX(-200px)}to{transform:translateX(1640px)}}
+.goL{animation:goL 20s linear infinite}@keyframes goL{from{transform:translateX(1640px)}to{transform:translateX(-200px)}}
+.scut{animation:scut 6s ease-in-out infinite alternate}@keyframes scut{to{transform:translateX(120px)}}
+.rise{animation:rise 3.5s ease-in infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.sea{animation:sea 7s linear infinite}@keyframes sea{to{transform:translateX(-50%)}}
+.paused .a{animation-play-state:paused}
+
+.lk{text-decoration:none;padding:10px 6px}.lk:hover{text-decoration:underline;text-underline-offset:5px}
+@media(prefers-reduced-motion:reduce){.swim,.sea,.dust,.a,.asm,.dis{animation:none}}
+.drift{animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(-10px,-16px) rotate(3deg)}}
+.paused .drift{animation-play-state:paused}
+.swim{animation:swim 4.5s ease-in-out infinite}@keyframes swim{50%{transform:translateY(-12px) rotate(-2deg)}}
+.pj{font:inherit;color:#4a40d8;background:none;border:0;text-align:left;cursor:pointer;width:100%;padding:14px 8px}
+.pj:hover{background:#f1efff}
+.co:hover{background:#f1efff}
+@media(prefers-reduced-motion:reduce){.drift,.dust,.a,.asm,.dis{animation:none}}
+.cr{margin:0;font-family:'IBM Plex Mono',monospace;font-weight:500;white-space:pre;color:#4a40d8;opacity:.9}
+.bit{position:absolute;left:0;top:0;font-family:'IBM Plex Mono',monospace;line-height:1;will-change:transform}
