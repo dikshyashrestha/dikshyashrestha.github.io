@@ -102,10 +102,15 @@
     if (bg) bg.style.background = 'linear-gradient(165deg, ' + c.a + ', ' + c.b + ')';
     var tx = document.getElementById('pv-tex');
     if (tx) { tx.textContent = tex(Array.from(c.marks), 7 + i * 101); tx.style.color = c.ink; }
+    var links = document.getElementById('pv-links'), dl = document.getElementById('pv-demo'), cl = document.getElementById('pv-code');
+    if (links) links.style.display = (c.demo || c.code) ? 'flex' : 'none';
+    if (dl) { dl.style.display = c.demo ? '' : 'none'; if (c.demo) dl.href = c.demo; }
+    if (cl) { cl.style.display = c.code ? '' : 'none'; if (c.code) cl.href = c.code; }
   }
   if (P && pj.length) pj.forEach(function (b) {
     b.addEventListener('click', function () { pick(+b.getAttribute('data-i')); });
   });
+  if (P && pj.length) pick(0);
 
   /* ---------- 5. Click-to-spawn creatures and the shark reset ---------- */
   var SP = ART.SP;
@@ -118,7 +123,7 @@
     shark: { fs: 8, speed: 70, hunt: 240, turn: 2.5, wob: 3, bub: 99999 }
   };
   var ORDER = ['fish', 'octo', 'puff', 'turtle', 'sword', 'shark'];
-  var SKIP = 'a,button,input,textarea,select,label,summary,nav,footer,[role=button],[contenteditable]';
+  var SKIP = 'a,button,input,textarea,select,label,summary,nav,footer,canvas,[role=button],[contenteditable],[data-nospawn]';
   var crit = [], bits = [], cyc = 0, mode = 'idle', raf = 0, lastT = 0;
 
   function dims(art, fs) {

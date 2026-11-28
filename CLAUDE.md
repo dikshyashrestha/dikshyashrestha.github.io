@@ -5,9 +5,10 @@ Static personal portfolio for Dikshya Shrestha, hosted on GitHub Pages from `mai
 ## Files
 
 - `index.html` — home: nav, "hi, I'm Dikshya." heading, intro, featured project card (Life Expectancy), social links, sea scene, footer.
+- `demo.html` + `demo.js` — "Same person?" face verification demo. Runs `models/face_triplet_semihard_fp16.onnx` in the browser with onnxruntime-web 1.30.0 from jsDelivr (wasm, single thread). Model: semi-hard triplet loss, View 2 run 4 from `dikshyashrestha/facemetric-ml` (held-out folds 7–8, 88.3%), exported with flip-averaging and L2-normalisation built in, stored as fp16 (scores within 0.001 of fp32). Preprocessing: the visible square crop → 112×112 RGB → (pixel − 127.5) / 128, NCHW. Cosine similarity; threshold 0.435. Photos never leave the browser. The original `.pt` checkpoint is not in this repo.
 - `work.html` — work: "Things I've made." with a character-art jellyfish, project list + preview panel, "Where I've been" (experience), "Tools in my kit", the same sea scene, footer.
 - `style.css` — shared styles and all CSS keyframes (crab walk/wave timeline, float, bubbles rise, sparkle, spawn `asm` / dissolve `dis`).
-- `art.js` — data only: `window.ART` (character-art frames) and `window.PROJECTS` (work-page project content).
+- `art.js` — data only: `window.ART` (character-art frames) and `window.PROJECTS` (work-page project content; optional `demo` and `code` URLs show links under the preview).
 - `app.js` — all behaviour, in five sections: (1) frame shimmer, (2) sparkle trail, (3) pause button, (4) project picker, (5) click-to-spawn creatures + shark.
 - Most layout is inline `style="…"` on elements (the pages were exported from a design canvas). Keep that pattern when editing.
 
@@ -31,7 +32,7 @@ A 1440×330 px stage centred inside a full-width band (`margin-left: -720px` tri
 
 ## Click-to-spawn creatures (`app.js` section 5)
 
-- Clicks on `#page` that are not inside `a, button, input, textarea, select, label, summary, nav, footer, [role=button]` count.
+- Clicks on `#page` that are not inside `a, button, input, textarea, select, label, summary, nav, footer, canvas, [role=button], [data-nospawn]` count.
 - Order: fish → octopus → puffer → turtle → swordfish → shark (`ORDER`, counter `cyc`).
 - State machine `mode`: `idle` (spawning) → `hunt` (shark chases nearest creature; others flee; spawning disabled) → `exit` (shark swims off the nearer edge) → shark removed, `cyc = 0`, back to `idle`.
 - Creatures are DOM `<pre class="cr">` elements in the `#fx` overlay (`pointer-events: none`), moved by one requestAnimationFrame loop that only runs while creatures or particles exist. Per-species settings live in `SPEC`.
@@ -40,4 +41,4 @@ A 1440×330 px stage centred inside a full-width band (`margin-left: -720px` tri
 
 ## Content
 
-From Dikshya's resume: Clark University M.S. Data Analytics (expected May 2027), TA at Clark, Data Analyst at Waterflow Technology, Business Analyst at Teksewa Nepal, Web Developer at AGI Infotech Nepal, B.Sc. (Hons) Computing at Islington College. Public contact on the site: LinkedIn and dikshrestha@clarku.edu. Do not add her phone number. Project images and GitHub links are still to come.
+From Dikshya's resume: Clark University M.S. Data Analytics (expected May 2027), TA at Clark, Data Analyst at Waterflow Technology, Business Analyst at Teksewa Nepal, Web Developer at AGI Infotech Nepal, B.Sc. (Hons) Computing at Islington College. Public contact on the site: LinkedIn and dikshrestha@clarku.edu. Do not add her phone number. Face Verification on LFW is a team project with Aakash Balyan and Apurba Thapaliya; Dikshya built the Siamese pipeline and the final comparison. Other project images and GitHub links are still to come.
