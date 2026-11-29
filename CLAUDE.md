@@ -4,7 +4,7 @@ Static personal portfolio for Dikshya Shrestha, hosted on GitHub Pages from `mai
 
 ## Files
 
-- `index.html` — home: nav, "hi, I'm Dikshya." heading, intro, featured project card (Life Expectancy), social links, sea scene, footer.
+- `index.html` — home: nav, "hi, I'm Dikshya." heading, intro, featured project card (Face Verification), social links, sea scene, footer.
 - `work.html` — work: "Things I've made." with a character-art jellyfish, project list + preview panel, "Where I've been" (experience), "Tools in my kit", the same sea scene, footer.
 - `style.css` — shared styles and all CSS keyframes (crab walk/wave timeline, float, bubbles rise, sparkle, spawn `asm` / dissolve `dis`).
 - `art.js` — data only: `window.ART` (character-art frames) and `window.PROJECTS` (work-page project content; optional `demo` and `code` URLs show links under the preview).
@@ -40,4 +40,4 @@ A 1440×330 px stage centred inside a full-width band (`margin-left: -720px` tri
 
 ## Content
 
-From Dikshya's resume: Clark University M.S. Data Analytics (expected May 2027), TA at Clark, Data Analyst at Waterflow Technology, Business Analyst at Teksewa Nepal, Web Developer at AGI Infotech Nepal, B.Sc. (Hons) Computing at Islington College. Public contact on the site: LinkedIn and dikshrestha@clarku.edu. Do not add her phone number. Face Verification on LFW is a team project with Aakash Balyan and Apurba Thapaliya; Dikshya built the Siamese pipeline and the final comparison. Other project images and GitHub links are still to come.
+From Dikshya's resume: Clark University M.S. Data Analytics (expected May 2027), TA at Clark, Data Analyst at Waterflow Technology, Business Analyst at Teksewa Nepal, Web Developer at AGI Infotech Nepal, B.Sc. (Hons) Computing at Islington College. Public contact on the site: LinkedIn and dikshrestha@clarku.edu. Do not add her phone number. Face Verification on LFW is a team project with Aakash Balyan and Apurba Thapaliya; Dikshya built the Siamese pipeline and the final comparison. It is currently the only project on the work page.
