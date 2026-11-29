@@ -5,7 +5,6 @@ Static personal portfolio for Dikshya Shrestha, hosted on GitHub Pages from `mai
 ## Files
 
 - `index.html` — home: nav, "hi, I'm Dikshya." heading, intro, featured project card (Life Expectancy), social links, sea scene, footer.
-- `demo.html` + `demo.js` — "Same person?" face verification demo. Runs `models/face_triplet_semihard_fp16.onnx` in the browser with onnxruntime-web 1.30.0 from jsDelivr (wasm, single thread). Model: semi-hard triplet loss, View 2 run 4 from `dikshyashrestha/facemetric-ml` (held-out folds 7–8, 88.3%), exported with flip-averaging and L2-normalisation built in, stored as fp16 (scores within 0.001 of fp32). Preprocessing: the visible square crop → 112×112 RGB → (pixel − 127.5) / 128, NCHW. Cosine similarity; threshold 0.435. Photos never leave the browser. The original `.pt` checkpoint is not in this repo.
 - `work.html` — work: "Things I've made." with a character-art jellyfish, project list + preview panel, "Where I've been" (experience), "Tools in my kit", the same sea scene, footer.
 - `style.css` — shared styles and all CSS keyframes (crab walk/wave timeline, float, bubbles rise, sparkle, spawn `asm` / dissolve `dis`).
 - `art.js` — data only: `window.ART` (character-art frames) and `window.PROJECTS` (work-page project content; optional `demo` and `code` URLs show links under the preview).
